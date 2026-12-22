@@ -35,7 +35,7 @@ repositories {
     }
 }
 
-val ktorVersion = "3.5.2"
+val ktorVersion = "3.6.2"
 val kotlinxDatetimeVersion = "0.8.0-0.6.x-compat"
 val kotlinxSerializationVersion = "1.11.0"
 val nimbusVersion = "10.9.1"
@@ -153,17 +153,17 @@ configurations.all {
                 because("Netty CVE remediation: CVE-2026-42587, CVE-2026-45536, CVE-2026-48043 and CVE-2026-55831")
             }
             if (requested.group == "org.bouncycastle" && requested.name == "bcprov-jdk18on") {
-                useVersion("1.84")
+                useVersion("1.85")
                 because("Bouncy Castle Has Covert Timing Channel Vulnerability. Affected version >= 1.71, < 1.84")
             }
             if (requested.group == "org.bouncycastle" && requested.name == "bcpkix-jdk18on") {
-                useVersion("1.84")
+                useVersion("1.85")
                 because(
                     "CVE-2026-5588: Bouncy Castle Crypto Package For Java - Use of a Broken or Risky Cryptographic Algorithm vulnerability in bcpkix modules. PKIX draft CompositeVerifier accepts empty signature sequence as valid. Affected version >= 1.49, < 1.84",
                 )
             }
             if (requested.group == "org.bouncycastle" && requested.name == "bcutil-jdk18on") {
-                useVersion("1.84")
+                useVersion("1.85")
                 because("Upgrading bcutil-jdk18on to match bcpkix-jdk18on and bcprov-jdk18on versions for consistency")
             }
         }
