@@ -35,16 +35,17 @@ repositories {
     }
 }
 
-val ktorVersion = "3.5.2"
+val ktorVersion = "3.6.2"
 val kotlinxDatetimeVersion = "0.8.0-0.6.x-compat"
 val kotlinxSerializationVersion = "1.11.0"
+val jsonVersion = "20260719"
 val nimbusVersion = "10.9.1"
 
 val vaultVersion = "1.3.10"
 val konfigVersion = "1.6.10.0"
 val prometheusVersion = "1.17.1"
 val unleashedVersion = "12.3.0"
-val opentelemetryVersion = "2.31.1"
+val opentelemetryVersion = "2.33.1"
 
 // DB
 val hikaricpVersion = "7.1.0"
@@ -84,6 +85,7 @@ dependencies {
     // Serialization
     implementation("io.ktor:ktor-serialization-kotlinx-json:$ktorVersion")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:$kotlinxSerializationVersion")
+    implementation("org.json:json:$jsonVersion")
 
     // Logging
     implementation("io.github.microutils:kotlin-logging-jvm:$kotlinLoggingVersion")
@@ -137,11 +139,11 @@ configurations.all {
 
             // High
             if (requested.group == "com.fasterxml.jackson.core" && requested.name == "jackson-core") {
-                useVersion("2.22.1")
+                useVersion("2.22.3")
                 because("jackson-core: Number Length Constraint Bypass in Async Parser Leads to Potential DoS Condition. Affected version >= 2.19.0, < 2.21.1")
             }
             if (requested.group == "tools.jackson.core" && requested.name == "jackson-core") {
-                useVersion("3.2.1")
+                useVersion("3.2.3")
                 because("Jackson Core: Document length constraint bypass in blocking, async, and DataInput parsers. Affected version >= 3.0.0, <= 3.1.0")
             }
             if (requested.group == "org.xerial.snappy" && requested.name == "snappy-java") {
@@ -153,17 +155,17 @@ configurations.all {
                 because("Netty CVE remediation: CVE-2026-42587, CVE-2026-45536, CVE-2026-48043 and CVE-2026-55831")
             }
             if (requested.group == "org.bouncycastle" && requested.name == "bcprov-jdk18on") {
-                useVersion("1.84")
+                useVersion("1.85")
                 because("Bouncy Castle Has Covert Timing Channel Vulnerability. Affected version >= 1.71, < 1.84")
             }
             if (requested.group == "org.bouncycastle" && requested.name == "bcpkix-jdk18on") {
-                useVersion("1.84")
+                useVersion("1.85")
                 because(
                     "CVE-2026-5588: Bouncy Castle Crypto Package For Java - Use of a Broken or Risky Cryptographic Algorithm vulnerability in bcpkix modules. PKIX draft CompositeVerifier accepts empty signature sequence as valid. Affected version >= 1.49, < 1.84",
                 )
             }
             if (requested.group == "org.bouncycastle" && requested.name == "bcutil-jdk18on") {
-                useVersion("1.84")
+                useVersion("1.85")
                 because("Upgrading bcutil-jdk18on to match bcpkix-jdk18on and bcprov-jdk18on versions for consistency")
             }
         }
