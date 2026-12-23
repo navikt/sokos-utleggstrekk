@@ -38,13 +38,14 @@ repositories {
 val ktorVersion = "3.6.2"
 val kotlinxDatetimeVersion = "0.8.0-0.6.x-compat"
 val kotlinxSerializationVersion = "1.11.0"
+val jsonVersion = "20260719"
 val nimbusVersion = "10.9.1"
 
 val vaultVersion = "1.3.10"
 val konfigVersion = "1.6.10.0"
 val prometheusVersion = "1.17.1"
 val unleashedVersion = "12.3.0"
-val opentelemetryVersion = "2.31.1"
+val opentelemetryVersion = "2.33.1"
 
 // DB
 val hikaricpVersion = "7.1.0"
@@ -84,6 +85,7 @@ dependencies {
     // Serialization
     implementation("io.ktor:ktor-serialization-kotlinx-json:$ktorVersion")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:$kotlinxSerializationVersion")
+    implementation("org.json:json:$jsonVersion")
 
     // Logging
     implementation("io.github.microutils:kotlin-logging-jvm:$kotlinLoggingVersion")
